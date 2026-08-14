@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Portfolio Dashboard</title>
+    <title>Tax Advisory & Master Portfolio Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -21,18 +21,29 @@
             from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .filter-btn.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
     </style>
 </head>
-<body class="bg-gray-100 h-screen overflow-hidden flex flex-col md:flex-row">
+<body class="bg-slate-100 h-screen overflow-hidden flex flex-col md:flex-row">
 
-    <!-- SIDEBAR -->
-    <aside class="w-full md:w-72 bg-slate-900 text-white flex flex-col h-full shadow-xl z-10 flex-shrink-0">
-        <div class="p-6 bg-slate-800 border-b border-slate-700">
-            <h1 class="text-xl font-bold flex items-center gap-2">
-                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                My Portfolio
-            </h1>
-            <p class="text-slate-400 text-xs mt-1">Master Advisory Hub</p>
+    <!-- ========================================== -->
+    <!-- SIDEBAR NAVIGATION                         -->
+    <!-- ========================================== -->
+    <aside class="w-full md:w-72 bg-slate-900 text-white flex flex-col h-full shadow-2xl z-20 flex-shrink-0">
+        <div class="p-5 bg-slate-800/90 border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-600 rounded-lg text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-wide">Advisory & Project Hub</h1>
+                    <p class="text-xs text-slate-400">Master Retainer Dashboard</p>
+                </div>
+            </div>
         </div>
 
         <nav class="flex-1 overflow-y-auto py-4">
@@ -45,7 +56,7 @@
                     </button>
                 </li>
 
-                <!-- Nav 2: FSI Repatriation Roadmap (NEW) -->
+                <!-- Nav 2: FSI Repatriation Roadmap -->
                 <li>
                     <button onclick="loadPage('page-fsi', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
                         <svg class="w-4 h-4 opacity-75 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -53,57 +64,66 @@
                     </button>
                 </li>
 
-                <!-- Nav 3: SST Update -->
+                <!-- Nav 3: SST Employment Update -->
                 <li>
                     <button onclick="loadPage('page-sst', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <svg class="w-4 h-4 opacity-75 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         SST Employment Update
                     </button>
                 </li>
                 
-                <!-- Nav 4: MIDA Guide -->
+                <!-- Nav 4: MIDA SPM Guide -->
                 <li>
                     <button onclick="loadPage('page-mida', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        <svg class="w-4 h-4 opacity-75 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         MIDA SPM Guide
                     </button>
                 </li>
 
-                <!-- Nav 5: Contact -->
+                <!-- Nav 5: Contact & Links -->
                 <li>
                     <button onclick="loadPage('page-contact', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <svg class="w-4 h-4 opacity-75 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         Contact & Links
                     </button>
                 </li>
             </ul>
         </nav>
         
-        <div class="p-4 border-t border-slate-700 text-xs text-slate-500 text-center">
-            Master Index &copy; 2026
+        <div class="p-4 border-t border-slate-800 text-[11px] text-slate-500 text-center">
+            Master Advisory Index &copy; 2026
         </div>
     </aside>
 
-    <!-- MAIN CONTENT VIEWPORT -->
+    <!-- ========================================== -->
+    <!-- MAIN VIEWPORT                              -->
+    <!-- ========================================== -->
     <main class="flex-1 bg-white h-full relative overflow-y-auto">
         
-        <!-- PAGE 1: PROGRESS UPDATE -->
+        <!-- ========================================== -->
+        <!-- TAB 1: ENGAGEMENT PROGRESS                 -->
+        <!-- ========================================== -->
         <div id="page-progress" class="page-content active bg-slate-50 min-h-full pb-16">
-            <div class="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+            <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
                 
+                <!-- Header Banner -->
                 <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <div class="flex items-center gap-2 mb-2">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Monthly Retainer Support</span>
-                            <span class="text-xs text-slate-500">• August 2026</span>
+                            <span class="text-xs text-slate-500">• August 2026 (Month 1)</span>
                         </div>
-                        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Executive Advisory Progress Report</h1>
-                        <p class="text-sm text-slate-600 mt-1">Tax Advisory, Compliance Verification, and Retainer Milestone Deliverables</p>
+                        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Tax Advisory Progress & Deliverables</h1>
+                        <p class="text-xs md:text-sm text-slate-600 mt-1">Silverlake Innovation Partners Sdn Bhd — Monthly Retainer Review (RM 18,000 / month)</p>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-4">
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
-                            <span class="w-2 h-2 mr-1.5 bg-green-500 rounded-full animate-pulse"></span> On Track
+                            <span class="w-2 h-2 mr-1.5 bg-green-500 rounded-full animate-pulse"></span> SLA On Track
                         </span>
+                        <div class="text-right">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Engagement Stage</div>
+                            <div class="text-xs font-bold text-slate-800">Phase 1: Diagnostic & Scoping</div>
+                        </div>
                     </div>
                 </div>
 
@@ -111,83 +131,275 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="text-xs font-medium text-slate-500 mb-1">Advisory Matters Handled</div>
-                        <div class="text-2xl font-bold text-slate-900">8 Matters</div>
-                        <div class="mt-2 text-xs text-green-600 font-medium">100% resolution rate</div>
+                        <div class="text-2xl font-bold text-slate-900 flex items-baseline gap-1.5">
+                            8 <span class="text-xs font-normal text-slate-500">across 5 Scope Areas</span>
+                        </div>
+                        <div class="mt-2 text-xs text-green-600 font-medium">100% critical issues resolved</div>
                     </div>
+
                     <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="text-xs font-medium text-slate-500 mb-1">24h SLA Acknowledgment</div>
-                        <div class="text-2xl font-bold text-slate-900">100%</div>
-                        <div class="mt-2 text-xs text-blue-600 font-medium">Target: ≤ 24h (Met)</div>
+                        <div class="text-2xl font-bold text-slate-900 flex items-baseline gap-1.5">
+                            100% <span class="text-xs font-normal text-slate-500">Target: ≤ 24h</span>
+                        </div>
+                        <div class="mt-2 text-xs text-blue-600 font-medium">Immediate query triage</div>
                     </div>
+
                     <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="text-xs font-medium text-slate-500 mb-1">Avg Response Turnaround</div>
-                        <div class="text-2xl font-bold text-slate-900">3.2 Days</div>
-                        <div class="mt-2 text-xs text-green-600 font-medium">Target: 3–5d (Met)</div>
+                        <div class="text-2xl font-bold text-slate-900 flex items-baseline gap-1.5">
+                            3.2 Days <span class="text-xs font-normal text-slate-500">SLA: 3–5 Days</span>
+                        </div>
+                        <div class="mt-2 text-xs text-green-600 font-medium">Exceeding SLA baseline</div>
                     </div>
+
                     <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="text-xs font-medium text-slate-500 mb-1">Bi-Weekly Governance</div>
-                        <div class="text-2xl font-bold text-slate-900">2 / 2 Held</div>
-                        <div class="mt-2 text-xs text-purple-600 font-medium">100% recorded</div>
+                        <div class="text-2xl font-bold text-slate-900 flex items-baseline gap-1.5">
+                            2 / 2 <span class="text-xs font-normal text-slate-500">Meetings Held</span>
+                        </div>
+                        <div class="mt-2 text-xs text-purple-600 font-medium">100% minutes recorded</div>
                     </div>
                 </div>
 
-                <!-- Advisory Table -->
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900">Advisory Matters & Guidance Log</h2>
-                            <p class="text-xs text-slate-500">Summary of technical issues processed</p>
+                <!-- Active Scope Areas Overview Grid -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">Active Retainer Scope Areas</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-lg border border-blue-100 bg-blue-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-blue-900">1. CIT Advisory</span>
+                                <span class="text-[10px] px-1.5 py-0.5 bg-blue-200 text-blue-800 rounded font-semibold">2 Matters</span>
+                            </div>
+                            <p class="text-[11px] text-blue-800 leading-tight">Sec 33(1) deductibility, cross-border WHT, software technical fees.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-lg border border-purple-100 bg-purple-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-purple-900">2. SST Compliance</span>
+                                <span class="text-[10px] px-1.5 py-0.5 bg-purple-200 text-purple-800 rounded font-semibold">2 Matters</span>
+                            </div>
+                            <p class="text-[11px] text-purple-800 leading-tight">8% reverse charge on imported digital services, SST-02A self-assessment.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-lg border border-amber-100 bg-amber-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-amber-900">3. Stamp Duty</span>
+                                <span class="text-[10px] px-1.5 py-0.5 bg-amber-200 text-amber-800 rounded font-semibold">1 Matter</span>
+                            </div>
+                            <p class="text-[11px] text-amber-800 leading-tight">Item 22(1) ad valorem exposure & remission relief under PU(A) 428/2021.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-lg border border-indigo-100 bg-indigo-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-indigo-900">4. e-Invoicing</span>
+                                <span class="text-[10px] px-1.5 py-0.5 bg-indigo-200 text-indigo-800 rounded font-semibold">1 Matter</span>
+                            </div>
+                            <p class="text-[11px] text-indigo-800 leading-tight">B2B cross-border self-billed flows, non-resident vendor guidelines.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-lg border border-emerald-100 bg-emerald-50/60">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-emerald-900">5. Value-Add / FSI</span>
+                                <span class="text-[10px] px-1.5 py-0.5 bg-emerald-200 text-emerald-800 rounded font-semibold">2 Matters</span>
+                            </div>
+                            <p class="text-[11px] text-emerald-800 leading-tight">Server commercialisation models & FSI repatriation economic substance.</p>
                         </div>
                     </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- INTERACTIVE ADVISORY MATTERS LOG           -->
+                <!-- ========================================== -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    
+                    <!-- Table Header & Interactive Filter Bar -->
+                    <div class="p-5 border-b border-slate-200 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Advisory Matters & Guidance Log</h2>
+                                <p class="text-xs text-slate-500">Filter by active scope area or search by keyword</p>
+                            </div>
+                            <span id="matter-count-badge" class="self-start sm:self-auto text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md border border-slate-200">
+                                Showing 8 of 8 Matters
+                            </span>
+                        </div>
+
+                        <!-- Filter Controls -->
+                        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-2">
+                            <!-- Category Filter Pills -->
+                            <div class="flex flex-wrap gap-1.5" id="scope-filter-group">
+                                <button onclick="filterScope('ALL', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">All Scope Areas</button>
+                                <button onclick="filterScope('CIT', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">CIT (2)</button>
+                                <button onclick="filterScope('SST', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">SST (2)</button>
+                                <button onclick="filterScope('STAMP', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Stamp Duty (1)</button>
+                                <button onclick="filterScope('EINVOICE', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">e-Invoice (1)</button>
+                                <button onclick="filterScope('VALUEADD', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Value-Add / FSI (2)</button>
+                            </div>
+
+                            <!-- Live Search Input -->
+                            <div class="relative w-full lg:w-64 flex-shrink-0">
+                                <input type="text" id="matter-search-input" placeholder="Search queries, rules, dates..." 
+                                       class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <svg class="w-3.5 h-3.5 absolute left-2.5 top-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filterable Table -->
                     <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-xs">
+                        <table class="min-w-full divide-y divide-slate-200 text-xs" id="matters-table">
                             <thead class="bg-slate-50 text-slate-600 uppercase font-semibold">
                                 <tr>
                                     <th class="px-5 py-3 text-left">Ref & Date</th>
-                                    <th class="px-5 py-3 text-left">Scope</th>
+                                    <th class="px-5 py-3 text-left">Scope Area</th>
                                     <th class="px-5 py-3 text-left">Operational Matter</th>
-                                    <th class="px-5 py-3 text-left">Summary</th>
+                                    <th class="px-5 py-3 text-left">Practical Guidance & Advisory Summary</th>
+                                    <th class="px-5 py-3 text-left">SLA Turnaround</th>
                                     <th class="px-5 py-3 text-left">Status</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-200 text-slate-700">
-                                <tr>
-                                    <td class="px-5 py-3 font-medium">#SIP-001<br><span class="text-slate-400">02/08/2026</span></td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded font-medium">CIT</span></td>
-                                    <td class="px-5 py-3 font-medium">Software License Deductibility</td>
-                                    <td class="px-5 py-3">Sec 33(1) deductibility; 10% Withholding Tax remittance.</td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+                            <tbody class="divide-y divide-slate-200 text-slate-700" id="matters-tbody">
+                                
+                                <!-- Row 1: CIT -->
+                                <tr data-scope="CIT" class="matter-row hover:bg-slate-50/60 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-001<br><span class="text-slate-400 text-[11px]">02/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold text-[10px]">CIT</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Software Licensing Fee Deductibility</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Confirmed operational deductibility under Sec 33(1) ITA. Identified cross-border software technical fee scope and advised on 10% Withholding Tax (WHT) remittance requirements.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (2 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
                                 </tr>
-                                <tr class="bg-slate-50/50">
-                                    <td class="px-5 py-3 font-medium">#SIP-002<br><span class="text-slate-400">05/08/2026</span></td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-purple-50 text-purple-700 rounded font-medium">SST</span></td>
-                                    <td class="px-5 py-3 font-medium">Imported Digital Services Scope</td>
-                                    <td class="px-5 py-3">Mandatory 8% Service Tax self-assessment via Form SST-02A.</td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+
+                                <!-- Row 2: SST -->
+                                <tr data-scope="SST" class="matter-row bg-slate-50/40 hover:bg-slate-50 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-002<br><span class="text-slate-400 text-[11px]">05/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-purple-100 text-purple-800 rounded font-semibold text-[10px]">SST</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Imported Digital Services SST Scope</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Reviewed foreign cloud vendor agreement. Advised on mandatory 8% Service Tax reverse charge self-assessment obligation via Form SST-02A for imported digital services.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (3 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
                                 </tr>
-                                <tr>
-                                    <td class="px-5 py-3 font-medium">#SIP-003<br><span class="text-slate-400">08/08/2026</span></td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded font-medium">e-Invoice</span></td>
-                                    <td class="px-5 py-3 font-medium">B2B Self-Billed e-Invoice Flows</td>
-                                    <td class="px-5 py-3">Transaction flow guide for non-resident suppliers and SDK rules.</td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+
+                                <!-- Row 3: e-Invoicing -->
+                                <tr data-scope="EINVOICE" class="matter-row hover:bg-slate-50/60 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-003<br><span class="text-slate-400 text-[11px]">08/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-800 rounded font-semibold text-[10px]">e-Invoice</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">B2B Cross-Border Self-Billed e-Invoice</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Structured transaction flow guide for self-billed e-Invoices covering non-resident supplier transactions, SDK validation requirements, and LHDN submission rules.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (4 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
                                 </tr>
-                                <tr class="bg-slate-50/50">
-                                    <td class="px-5 py-3 font-medium">#SIP-004<br><span class="text-slate-400">12/08/2026</span></td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded font-medium">FSI</span></td>
-                                    <td class="px-5 py-3 font-medium">Foreign Source Income Exemption</td>
-                                    <td class="px-5 py-3">Economic Substance Requirements under PU(A) 235/2022 & PU(A) 236/2022.</td>
-                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-semibold">In Progress</span></td>
+
+                                <!-- Row 4: Stamp Duty -->
+                                <tr data-scope="STAMP" class="matter-row bg-slate-50/40 hover:bg-slate-50 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-004<br><span class="text-slate-400 text-[11px]">12/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-semibold text-[10px]">Stamp Duty</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Vendor Service Agreement Review</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Conducted high-level review of master IT service contract. Advised on Item 22(1) First Schedule ad valorem duty exposure vs. remission eligibility under PU(A) 428/2021.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (3 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
                                 </tr>
+
+                                <!-- Row 5: Value-Add Server Models -->
+                                <tr data-scope="VALUEADD" class="matter-row hover:bg-slate-50/60 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-005<br><span class="text-slate-400 text-[11px]">15/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold text-[10px]">Value-Add</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Server Commercialisation Models</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Delivered side-by-side tax impact matrix comparing Outright Sale (immediate CIT & SST revenue), Finance Lease (interest recognition), and Operating Lease (Capital Allowance optimization).</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (4 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-semibold text-[10px]">In Progress</span></td>
+                                </tr>
+
+                                <!-- Row 6: CIT Cross-Border -->
+                                <tr data-scope="CIT" class="matter-row bg-slate-50/40 hover:bg-slate-50 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-006<br><span class="text-slate-400 text-[11px]">18/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold text-[10px]">CIT</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Technical Fee vs Royalty Classification</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Evaluated whether overseas vendor API integration fees qualify as Sec 109B special classes of income or Sec 109 royalties under the Double Taxation Agreement (DTA).</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (3 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
+                                </tr>
+
+                                <!-- Row 7: SST Disbursement -->
+                                <tr data-scope="SST" class="matter-row hover:bg-slate-50/60 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-007<br><span class="text-slate-400 text-[11px]">20/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-purple-100 text-purple-800 rounded font-semibold text-[10px]">SST</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">Contractor Pass-Through Cost Billing</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Reviewed RMCD 13 August 2026 announcement regarding pure cost disbursements. Advised on invoicing structure to ensure client recovery of exact levies remains SST-exempt.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (2 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold text-[10px]">Completed</span></td>
+                                </tr>
+
+                                <!-- Row 8: Value-Add FSI -->
+                                <tr data-scope="VALUEADD" class="matter-row bg-slate-50/40 hover:bg-slate-50 transition-colors">
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">#SIP-008<br><span class="text-slate-400 text-[11px]">22/08/2026</span></td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold text-[10px]">Value-Add</span></td>
+                                    <td class="px-5 py-3.5 font-medium text-slate-900">FSI Dividend Repatriation Compliance</td>
+                                    <td class="px-5 py-3.5 leading-relaxed">Assessed foreign dividend remittance conditions under Paragraph 33A Schedule 6 and PU(A) 235/2022. Confirmed qualifying headline tax rate (≥15%) and economic substance tests.</td>
+                                    <td class="px-5 py-3.5 text-green-600 font-semibold">Met (4 Days)</td>
+                                    <td class="px-5 py-3.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-semibold text-[10px]">In Progress</span></td>
+                                </tr>
+
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Governance & Next Month Plan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            Bi-Weekly Governance Log
+                        </h2>
+                        
+                        <div class="border-l-2 border-blue-500 pl-3 space-y-1">
+                            <div class="text-xs font-bold text-slate-800">Meeting #1 (04/08/2026 - Virtual)</div>
+                            <p class="text-xs text-slate-600">Reviewed Month 1 advisory roadmap, e-Invoicing Phase 1 readiness, and recurring IT vendor contract reviews.</p>
+                            <div class="text-[11px] text-green-700 font-medium">Action: Cross-border vendor contract list compiled. (Done)</div>
+                        </div>
+
+                        <div class="border-l-2 border-indigo-500 pl-3 space-y-1">
+                            <div class="text-xs font-bold text-slate-800">Meeting #2 (18/08/2026 - Virtual)</div>
+                            <p class="text-xs text-slate-600">Presented preliminary side-by-side assessment of Server Commercialisation Models.</p>
+                            <div class="text-[11px] text-blue-700 font-medium">Action: Silverlake evaluating commercial model selection. (In Progress)</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                            Next Month (Month 2) Focus Areas
+                        </h2>
+
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold">•</span>
+                                <span>Finalize tax impact review for selected <strong>Server Commercialisation Model</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold">•</span>
+                                <span>High-level Malaysian tax vetting of new cross-border supplier agreements before execution.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold">•</span>
+                                <span>Provide operational guidelines for e-Invoicing self-billed transaction testing.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold">•</span>
+                                <span>Convene Bi-Weekly Advisory Meetings #3 and #4 in September 2026.</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
             </div>
         </div>
 
-        <!-- PAGE 2: FSI REPATRIATION ROADMAP (Embedded Viewer) -->
+        <!-- ========================================== -->
+        <!-- TAB 2: FSI REPATRIATION ROADMAP            -->
+        <!-- ========================================== -->
         <div id="page-fsi" class="page-content bg-slate-100 min-h-full h-full">
             <div class="h-full flex flex-col">
                 <div class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between flex-shrink-0">
@@ -200,14 +412,15 @@
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </a>
                 </div>
-                <!-- Embeds your uploaded FSI file directly -->
                 <div class="flex-1 w-full h-full">
                     <iframe src="./fsi_repatriation_roadmap_interactive_guide (1).html" class="w-full h-full border-0 min-h-[85vh]"></iframe>
                 </div>
             </div>
         </div>
 
-        <!-- PAGE 3: SST UPDATE -->
+        <!-- ========================================== -->
+        <!-- TAB 3: SST EMPLOYMENT UPDATE               -->
+        <!-- ========================================== -->
         <div id="page-sst" class="page-content bg-gray-50 min-h-full pb-12">
             <div class="max-w-5xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
                 <header class="text-center mb-10">
@@ -221,13 +434,12 @@
                         RMCD reaffirmed on <strong>13 August 2026</strong> that pure pass-through employment and statutory costs (disbursements) without mark-up are <strong>excluded</strong> from the 8% Service Tax.
                     </p>
                 </div>
-                <div class="p-6 bg-white rounded-xl border border-gray-200 text-center">
-                    <p class="text-sm text-gray-600">Refer to the full SST Guide and AI Scenario Analyzer for detailed billing evaluations.</p>
-                </div>
             </div>
         </div>
 
-        <!-- PAGE 4: MIDA GUIDE -->
+        <!-- ========================================== -->
+        <!-- TAB 4: MIDA SPM GUIDE                      -->
+        <!-- ========================================== -->
         <div id="page-mida" class="page-content bg-gray-100 min-h-full p-4 md:p-8">
             <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden p-6">
                 <h1 class="text-2xl font-bold text-blue-600 mb-2">Guide: Applying for MIDA SPM Import Tax Exemption</h1>
@@ -238,18 +450,23 @@
             </div>
         </div>
 
-        <!-- PAGE 5: CONTACT -->
+        <!-- ========================================== -->
+        <!-- TAB 5: CONTACT & LINKS                     -->
+        <!-- ========================================== -->
         <div id="page-contact" class="page-content bg-slate-50 min-h-full p-12">
             <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-100">
                 <h2 class="text-xl font-bold text-gray-800 mb-4">Contact & Resources</h2>
-                <p class="text-xs text-gray-600">Advisory Team: YYC Corporate Advisory & Tax Consultants</p>
+                <p class="text-xs text-gray-600">YYC Tax Consultants Sdn Bhd — Corporate Advisory Team</p>
             </div>
         </div>
 
     </main>
 
-    <!-- SCRIPT -->
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: PAGE SWITCHING & TABLE FILTERS -->
+    <!-- ========================================== -->
     <script>
+        // Page Tab Navigation
         function loadPage(pageId, btnElement) {
             document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
             const targetPage = document.getElementById(pageId);
@@ -262,6 +479,52 @@
                 btnElement.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-semibold transition-colors bg-blue-600 text-white';
             }
         }
+
+        // Table Filtering by Scope & Search
+        let currentScopeFilter = "ALL";
+        let currentSearchTerm = "";
+
+        function filterScope(scope, btnElement) {
+            currentScopeFilter = scope;
+            
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (btnElement) btnElement.classList.add('active');
+
+            applyTableFilters();
+        }
+
+        function applyTableFilters() {
+            const rows = document.querySelectorAll('.matter-row');
+            let visibleCount = 0;
+            const totalCount = rows.length;
+
+            rows.forEach(row => {
+                const rowScope = row.getAttribute('data-scope');
+                const rowText = row.innerText.toLowerCase();
+
+                const matchesScope = (currentScopeFilter === "ALL" || rowScope === currentScopeFilter);
+                const matchesSearch = rowText.includes(currentSearchTerm.toLowerCase());
+
+                if (matchesScope && matchesSearch) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            // Update counter badge
+            document.getElementById('matter-count-badge').textContent = `Showing ${visibleCount} of ${totalCount} Matters`;
+        }
+
+        // Live Search event listener
+        document.getElementById('matter-search-input').addEventListener('input', function(e) {
+            currentSearchTerm = e.target.value;
+            applyTableFilters();
+        });
     </script>
 </body>
 </html>

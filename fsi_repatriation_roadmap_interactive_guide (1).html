@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSI Repatriation Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .checkbox-custom:checked + label {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased leading-relaxed pb-20">
+
+    <div class="max-w-5xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        
+        <header class="text-center mb-12 fade-in">
+            <div class="inline-flex items-center justify-center p-3 bg-blue-100 rounded-full mb-4">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+                FSI Repatriation <span class="text-blue-600">Roadmap</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                This roadmap is designed for individuals who have accumulated wealth overseas (often during a period of non-tax residency) and are planning to remit these funds back into Malaysia.
+            </p>
+        </header>
+
+        <!-- Interactive FSI Simulator -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-12 fade-in" style="animation-delay: 0.1s;">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                Quick FSI Liability Checker
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">1. What is your Malaysian Tax Residency status this year?</label>
+                    <select id="residencySelect" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none transition-colors" onchange="calculateFSI()">
+                        <option value="resident">Tax Resident (>182 days in Malaysia)</option>
+                        <option value="non_resident">Non-Tax Resident (<182 days in Malaysia)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">2. What type of funds are you remitting?</label>
+                    <select id="fundTypeSelect" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 outline-none transition-colors" onchange="calculateFSI()">
+                        <option value="revenue">Revenue/Income (Salary, Business, Interest, Dividends)</option>
+                        <option value="capital">Principal Capital (Original savings transferred out)</option>
+                        <option value="gains">Capital Gains (Sale of overseas property/shares)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-8 p-5 rounded-xl border-l-4 transition-all duration-300" id="resultBox">
+                <div class="flex items-start">
+                    <div id="resultIcon" class="mt-0.5 mr-3"></div>
+                    <div>
+                        <h3 class="text-lg font-bold" id="resultTitle">Result</h3>
+                        <p class="text-sm mt-1 text-slate-700" id="resultDesc">Select options above to see your tax treatment.</p>
+                        <div id="resultAction" class="mt-3 text-sm font-semibold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Phases Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Phase 1 -->
+            <div class="step-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 fade-in" style="animation-delay: 0.2s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0 bg-blue-100 text-blue-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-blue-200">1</div>
+                    <h3 class="ml-4 text-xl font-bold text-slate-900">Phase 1: Pre-Remittance Assessment (The "Mapping" Phase)</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-5 italic">Before transferring any funds to Malaysia, you must map out exactly what is sitting in your offshore accounts.</p>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <strong class="text-slate-800 text-sm">Step 1: Determine Your Current Year Tax Residency</strong>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Action:</strong> Calculate your day-count in Malaysia for the current calendar year under Section 7 of the ITA 1967.</p>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Why:</strong></p>
+                            <ul class="list-disc list-inside text-xs text-slate-500 mt-1 ml-2">
+                                <li>If you are a <strong>Non-Resident</strong> this year: Your remittance is 100% exempt and requires no reporting.</li>
+                                <li>If you are a <strong>Resident</strong> this year: Your remittance falls under the FSI regime. It will be exempt under P.U. (A) 234/2022 (extended to Dec 2036), but you <strong>must</strong> report it in your tax return.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="flex items-start mt-4">
+                        <svg class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <strong class="text-slate-800 text-sm">Step 2: Classify the Offshore Funds</strong>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Action:</strong> Categorize the total pool of money you intend to remit into three distinct buckets:</p>
+                            <ol class="list-decimal list-inside text-xs text-slate-500 mt-1 ml-2 space-y-1">
+                                <li><strong>Principal Capital:</strong> Original money you transferred out of Malaysia, or seed capital. <em>(Not taxable, not FSI)</em></li>
+                                <li><strong>Capital Gains:</strong> Profits from the sale of foreign property, overseas shares, or investments. <em>(Not taxable for individuals, not FSI)</em></li>
+                                <li><strong>Revenue/Income:</strong> Accumulated foreign salary, bonuses, business profits, overseas bank interest, or foreign dividends. <em>(This is your FSI)</em></li>
+                            </ol>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="step-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 fade-in" style="animation-delay: 0.3s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0 bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-indigo-200">2</div>
+                    <h3 class="ml-4 text-xl font-bold text-slate-900">Phase 2: Segregation & Documentation (The "Evidence" Phase)</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-5 italic">LHDNM operates on a "guilty until proven innocent" basis during an audit. You must build your defense before you bring the money in.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <strong class="text-slate-800 text-sm">Step 3: Gather Proof of Historical Non-Residency</strong>
+                        <p class="text-xs text-slate-500 mt-1 mb-2">If the FSI was earned while you were working abroad, prove you were not a Malaysian tax resident during those specific years.</p>
+                        <div class="space-y-2 ml-1">
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk1" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk1" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Full copies of old and current passports (showing entry/exit stamps).</label>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk2" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk2" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Official Travel Movement Records from the Malaysian Immigration Department.</label>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk3" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk3" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Tax Residency Certificates (TRC) from the foreign country where you worked.</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-2 border-t border-slate-100">
+                        <strong class="text-slate-800 text-sm">Step 4: Gather Proof of "Foreign Derivation" & "Subject to Tax"</strong>
+                        <p class="text-xs text-slate-500 mt-1 mb-2">Prove the money was earned offshore and subjected to the foreign country's tax system (or fell below their threshold).</p>
+                        <div class="space-y-2 ml-1">
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk4" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk4" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Foreign tax returns or Notices of Assessment (e.g., from IRAS, ATO, HMRC).</label>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk5" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk5" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Employment contracts showing your overseas base.</label>
+                            </div>
+                            <div class="flex items-start">
+                                <input type="checkbox" id="chk6" class="checkbox-custom mt-0.5 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                                <label for="chk6" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors leading-tight">Final payslips or dividend vouchers.</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="step-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 fade-in" style="animation-delay: 0.4s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0 bg-emerald-100 text-emerald-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-emerald-200">3</div>
+                    <h3 class="ml-4 text-xl font-bold text-slate-900">Phase 3: The Remittance Action (The "Transfer" Phase)</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-5 italic">How the money enters Malaysia matters for the audit trail.</p>
+                
+                <div class="mb-4">
+                    <strong class="text-slate-800 text-sm block mb-1">Step 5: Execute Clean Transfers (The "Unbroken Chain")</strong>
+                    <p class="text-xs text-slate-600 mb-2"><strong>Action:</strong> When transferring the funds, ensure there is a direct, traceable line from the foreign account where the income was generated to your Malaysian bank account.</p>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4">
+                    <p class="text-xs text-amber-800">
+                        <strong>Tip:</strong> If you are remitting both <strong>Capital and Income</strong>, it is highly recommended to do them in <strong>separate wire transfers</strong>. Add clear notes in the SWIFT transfer remarks (e.g., "Repatriation of 2018-2021 Overseas Salary" or "Repatriation of Overseas Property Sale Proceeds").
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Checklist:</p>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="chk7" class="checkbox-custom w-4 h-4 text-emerald-600 bg-slate-100 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                        <label for="chk7" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors">Save the offshore bank statement showing the outgoing deduction.</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="chk8" class="checkbox-custom w-4 h-4 text-emerald-600 bg-slate-100 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                        <label for="chk8" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors">Save the SWIFT/Remittance advice showing the exchange rate and transfer details.</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="chk9" class="checkbox-custom w-4 h-4 text-emerald-600 bg-slate-100 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                        <label for="chk9" class="ml-2 text-sm text-slate-700 cursor-pointer transition-colors">Save the Malaysian bank statement showing the exact incoming receipt.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="step-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 fade-in" style="animation-delay: 0.5s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0 bg-rose-100 text-rose-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-rose-200">4</div>
+                    <h3 class="ml-4 text-xl font-bold text-slate-900">Phase 4: Tax Reporting & Post-Remittance (The "Compliance" Phase)</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-5 italic">Fulfilling your legal obligations in Malaysia.</p>
+                
+                <ul class="space-y-5">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-rose-500 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <strong class="text-slate-800 text-sm">Step 6: Annual Tax Filing (Form B / Form BE)</strong>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Action:</strong> In the year following the remittance (e.g., filing in early 2027 for a remittance made in 2026), you must declare the FSI portion.</p>
+                            <p class="text-xs text-slate-600 mt-1"><strong>How:</strong> Look for the specific section in your e-Filing titled "Foreign Income Subject to Tax but Exempted" (or similar wording based on the year's form). Enter the Ringgit value of the Revenue/Income portion from Phase 1. <strong>Do not include the Principal Capital or Capital Gains here.</strong></p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 text-rose-500 mt-0.5 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <strong class="text-slate-800 text-sm">Step 7: The Capital Statement (Penyata Modal) Readiness</strong>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Action:</strong> Keep all documents from Phases 1-3 in a single "Repatriation Master File" for <strong>7 years</strong>.</p>
+                            <p class="text-xs text-slate-600 mt-1"><strong>Why:</strong> If you use this remitted money to buy a house, a car, or put it into fixed deposits, LHDNM's system may detect a mismatch between your locally earned income and your new asset wealth. If they issue a Section 79 letter demanding a Capital Statement, your Master File is your immediate, bulletproof defense.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Icons for different states
+        const iconExempt = `<svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>`;
+        const iconNotApplicable = `<svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+
+        function calculateFSI() {
+            const residency = document.getElementById('residencySelect').value;
+            const fundType = document.getElementById('fundTypeSelect').value;
+            
+            const box = document.getElementById('resultBox');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const desc = document.getElementById('resultDesc');
+            const action = document.getElementById('resultAction');
+
+            // Reset classes
+            box.className = "mt-8 p-5 rounded-xl border-l-4 transition-all duration-300";
+
+            if (residency === 'non_resident') {
+                box.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900");
+                icon.innerHTML = iconExempt;
+                title.innerText = "100% Tax Exempt & No Reporting Required";
+                desc.innerText = "Because you are a Non-Tax Resident this year, your remittance is completely outside the scope of Malaysian tax, regardless of the fund type.";
+                action.innerHTML = '<span class="text-emerald-700">Action: Safe to remit without LHDNM FSI declaration. Retain proof of non-residency.</span>';
+            } else {
+                // Resident logic
+                if (fundType === 'revenue') {
+                    box.classList.add("bg-indigo-50", "border-indigo-500", "text-indigo-900");
+                    icon.innerHTML = iconExempt; // Still exempt under PU(A) 234/2022 (extended to 2036) but needs reporting
+                    title.innerText = "Tax Exempt (Requires Reporting)";
+                    desc.innerText = "Foreign Sourced Income (Salary, Business, etc.) is exempt for residents until Dec 2036 under P.U. (A) 234/2022 (Amendment Order 2024), provided it was 'subject to tax' abroad.";
+                    action.innerHTML = '<span class="text-indigo-700">Action: Must be declared in your Form B/BE under "Exempt FSI". Keep foreign tax docs ready.</span>';
+                } else if (fundType === 'capital') {
+                    box.classList.add("bg-blue-50", "border-blue-500", "text-blue-900");
+                    icon.innerHTML = iconNotApplicable;
+                    title.innerText = "Not FSI (Principal Capital)";
+                    desc.innerText = "Transferring your own original savings back into Malaysia is not income. It does not fall under the FSI regime.";
+                    action.innerHTML = '<span class="text-blue-700">Action: No tax declaration required. Keep bank statements proving it is original capital.</span>';
+                } else if (fundType === 'gains') {
+                    box.classList.add("bg-blue-50", "border-blue-500", "text-blue-900");
+                    icon.innerHTML = iconNotApplicable;
+                    title.innerText = "Not Taxable (Capital Gains)";
+                    desc.innerText = "Malaysia does not impose Capital Gains Tax (CGT) on individuals for the disposal of foreign capital assets.";
+                    action.innerHTML = '<span class="text-blue-700">Action: No tax declaration required. Retain SPA/Brokerage statements to prove source of funds.</span>';
+                }
+            }
+        }
+
+        // Initialize calculation on load
+        window.onload = calculateFSI;
+    </script>
+</body>
+</html>

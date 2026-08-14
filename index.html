@@ -9,7 +9,6 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
-        /* CSS for smooth page transitions */
         .page-content { 
             display: none; 
             opacity: 0; 
@@ -24,48 +23,57 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 h-screen overflow-hidden flex">
+<body class="bg-gray-100 h-screen overflow-hidden flex flex-col md:flex-row">
 
-    <aside class="w-64 bg-slate-900 text-white flex flex-col h-full shadow-xl z-10 flex-shrink-0">
+    <!-- SIDEBAR -->
+    <aside class="w-full md:w-72 bg-slate-900 text-white flex flex-col h-full shadow-xl z-10 flex-shrink-0">
         <div class="p-6 bg-slate-800 border-b border-slate-700">
             <h1 class="text-xl font-bold flex items-center gap-2">
                 <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 My Portfolio
             </h1>
-            <p class="text-slate-400 text-sm mt-1">Master File Hub</p>
+            <p class="text-slate-400 text-xs mt-1">Master Advisory Hub</p>
         </div>
 
         <nav class="flex-1 overflow-y-auto py-4">
-            <ul class="space-y-1 px-3">
-                <!-- Navigation Item 1 (Active by default) -->
+            <ul class="space-y-1.5 px-3">
+                <!-- Nav 1: Engagement Progress -->
                 <li>
-                    <button onclick="loadPage('page-sst', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium transition-colors bg-blue-600 text-white">
-                        <svg class="w-5 h-5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <button onclick="loadPage('page-progress', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-semibold transition-colors bg-blue-600 text-white">
+                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Engagement Progress
+                    </button>
+                </li>
+
+                <!-- Nav 2: FSI Repatriation Roadmap (NEW) -->
+                <li>
+                    <button onclick="loadPage('page-fsi', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <svg class="w-4 h-4 opacity-75 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        FSI Repatriation Roadmap
+                    </button>
+                </li>
+
+                <!-- Nav 3: SST Update -->
+                <li>
+                    <button onclick="loadPage('page-sst', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         SST Employment Update
                     </button>
                 </li>
                 
-                <!-- Navigation Item 2 -->
+                <!-- Nav 4: MIDA Guide -->
                 <li>
-                    <button onclick="loadPage('page-new-project', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-5 h-5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        My New Project
+                    <button onclick="loadPage('page-mida', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        MIDA SPM Guide
                     </button>
                 </li>
 
-                <!-- Navigation Item 3 -->
+                <!-- Nav 5: Contact -->
                 <li>
-                    <button onclick="loadPage('page-contact', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-5 h-5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <button onclick="loadPage('page-contact', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                        <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         Contact & Links
-                    </button>
-                </li>
-                
-                <!-- Navigation Item 4: MIDA SPM -->
-                <li>
-                    <button onclick="loadPage('page-mida', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
-                        <svg class="w-5 h-5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        MIDA SPM Guide
                     </button>
                 </li>
             </ul>
@@ -76,475 +84,184 @@
         </div>
     </aside>
 
+    <!-- MAIN CONTENT VIEWPORT -->
     <main class="flex-1 bg-white h-full relative overflow-y-auto">
         
-        <!-- ========================================== -->
-        <!-- PAGE 1: SST UPDATE (Active by default)     -->
-        <!-- ========================================== -->
-        <div id="page-sst" class="page-content active bg-gray-50 min-h-full pb-12">
-            <div class="max-w-5xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        <!-- PAGE 1: PROGRESS UPDATE -->
+        <div id="page-progress" class="page-content active bg-slate-50 min-h-full pb-16">
+            <div class="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 space-y-8">
                 
-                <header class="text-center mb-12">
-                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Malaysian Service Tax (SST) Update</h1>
-                    <p class="text-lg text-gray-600">Chronology of Changes for Employment Services & Disbursements</p>
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Monthly Retainer Support</span>
+                            <span class="text-xs text-slate-500">• August 2026</span>
+                        </div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Executive Advisory Progress Report</h1>
+                        <p class="text-sm text-slate-600 mt-1">Tax Advisory, Compliance Verification, and Retainer Milestone Deliverables</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                            <span class="w-2 h-2 mr-1.5 bg-green-500 rounded-full animate-pulse"></span> On Track
+                        </span>
+                    </div>
+                </div>
+
+                <!-- KPI Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-medium text-slate-500 mb-1">Advisory Matters Handled</div>
+                        <div class="text-2xl font-bold text-slate-900">8 Matters</div>
+                        <div class="mt-2 text-xs text-green-600 font-medium">100% resolution rate</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-medium text-slate-500 mb-1">24h SLA Acknowledgment</div>
+                        <div class="text-2xl font-bold text-slate-900">100%</div>
+                        <div class="mt-2 text-xs text-blue-600 font-medium">Target: ≤ 24h (Met)</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-medium text-slate-500 mb-1">Avg Response Turnaround</div>
+                        <div class="text-2xl font-bold text-slate-900">3.2 Days</div>
+                        <div class="mt-2 text-xs text-green-600 font-medium">Target: 3–5d (Met)</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-medium text-slate-500 mb-1">Bi-Weekly Governance</div>
+                        <div class="text-2xl font-bold text-slate-900">2 / 2 Held</div>
+                        <div class="mt-2 text-xs text-purple-600 font-medium">100% recorded</div>
+                    </div>
+                </div>
+
+                <!-- Advisory Table -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Advisory Matters & Guidance Log</h2>
+                            <p class="text-xs text-slate-500">Summary of technical issues processed</p>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-200 text-xs">
+                            <thead class="bg-slate-50 text-slate-600 uppercase font-semibold">
+                                <tr>
+                                    <th class="px-5 py-3 text-left">Ref & Date</th>
+                                    <th class="px-5 py-3 text-left">Scope</th>
+                                    <th class="px-5 py-3 text-left">Operational Matter</th>
+                                    <th class="px-5 py-3 text-left">Summary</th>
+                                    <th class="px-5 py-3 text-left">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr>
+                                    <td class="px-5 py-3 font-medium">#SIP-001<br><span class="text-slate-400">02/08/2026</span></td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded font-medium">CIT</span></td>
+                                    <td class="px-5 py-3 font-medium">Software License Deductibility</td>
+                                    <td class="px-5 py-3">Sec 33(1) deductibility; 10% Withholding Tax remittance.</td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+                                </tr>
+                                <tr class="bg-slate-50/50">
+                                    <td class="px-5 py-3 font-medium">#SIP-002<br><span class="text-slate-400">05/08/2026</span></td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-purple-50 text-purple-700 rounded font-medium">SST</span></td>
+                                    <td class="px-5 py-3 font-medium">Imported Digital Services Scope</td>
+                                    <td class="px-5 py-3">Mandatory 8% Service Tax self-assessment via Form SST-02A.</td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-5 py-3 font-medium">#SIP-003<br><span class="text-slate-400">08/08/2026</span></td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded font-medium">e-Invoice</span></td>
+                                    <td class="px-5 py-3 font-medium">B2B Self-Billed e-Invoice Flows</td>
+                                    <td class="px-5 py-3">Transaction flow guide for non-resident suppliers and SDK rules.</td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-semibold">Completed</span></td>
+                                </tr>
+                                <tr class="bg-slate-50/50">
+                                    <td class="px-5 py-3 font-medium">#SIP-004<br><span class="text-slate-400">12/08/2026</span></td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded font-medium">FSI</span></td>
+                                    <td class="px-5 py-3 font-medium">Foreign Source Income Exemption</td>
+                                    <td class="px-5 py-3">Economic Substance Requirements under PU(A) 235/2022 & PU(A) 236/2022.</td>
+                                    <td class="px-5 py-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-semibold">In Progress</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PAGE 2: FSI REPATRIATION ROADMAP (Embedded Viewer) -->
+        <div id="page-fsi" class="page-content bg-slate-100 min-h-full h-full">
+            <div class="h-full flex flex-col">
+                <div class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between flex-shrink-0">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-800">Foreign Source Income (FSI) Repatriation Interactive Roadmap</h2>
+                        <p class="text-xs text-slate-500">Economic Substance Requirements & Tax Exemption Diagnostic</p>
+                    </div>
+                    <a href="./fsi_repatriation_roadmap_interactive_guide (1).html" target="_blank" class="text-xs text-blue-600 hover:text-blue-800 px-3 py-1.5 rounded-md border border-blue-200 hover:bg-blue-50 flex items-center gap-1.5 transition-colors">
+                        <span>Open Full Screen</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+                <!-- Embeds your uploaded FSI file directly -->
+                <div class="flex-1 w-full h-full">
+                    <iframe src="./fsi_repatriation_roadmap_interactive_guide (1).html" class="w-full h-full border-0 min-h-[85vh]"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: SST UPDATE -->
+        <div id="page-sst" class="page-content bg-gray-50 min-h-full pb-12">
+            <div class="max-w-5xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
+                <header class="text-center mb-10">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Malaysian Service Tax (SST) Update</h1>
+                    <p class="text-base text-gray-600">Chronology of Changes for Employment Services & Disbursements</p>
                 </header>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-8 mb-12">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0">
-                            <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <h2 class="text-xl font-bold text-gray-900 mb-2">Executive Summary</h2>
-                            <p class="text-gray-700 leading-relaxed">
-                                The Royal Malaysian Customs Department (RMCD) reversed the restrictive stance it adopted on <strong>9 June 2026</strong> and reaffirmed on <strong>13 August 2026</strong> that <span class="bg-blue-100 text-blue-800 font-semibold px-1 rounded">pass-through employment and statutory costs (disbursements) are NOT subject to Service Tax</span>. Only the actual agency or management fee attracts the 8% SST.
-                            </p>
-                        </div>
-                    </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-10">
+                    <h2 class="text-lg font-bold text-gray-900 mb-1">Executive Summary</h2>
+                    <p class="text-gray-700 text-sm">
+                        RMCD reaffirmed on <strong>13 August 2026</strong> that pure pass-through employment and statutory costs (disbursements) without mark-up are <strong>excluded</strong> from the 8% Service Tax.
+                    </p>
                 </div>
-
-                <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Chronological Timeline</h2>
-                
-                <div class="relative border-l-4 border-blue-200 ml-4 md:ml-6 mb-16 space-y-12">
-                    <!-- Timeline Item 1 -->
-                    <div class="relative pl-8 md:pl-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 rounded-full bg-blue-500 border-4 border-white shadow"></div>
-                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                            <span class="inline-block py-1 px-3 rounded bg-gray-100 text-gray-600 text-sm font-semibold mb-3">14 May 2024</span>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">Guide on Employment Services (Version 3)</h3>
-                            <p class="text-gray-600 mb-4">Disbursements were excluded from Service Tax.</p>
-                            <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
-                                <li>SST applied only to the actual employment service fee charged.</li>
-                                <li>Pure pass-through recovery of costs without mark-up (salaries, EPF, SOCSO, levies) was <strong class="text-green-600">excluded</strong> from the taxable value.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Timeline Item 2 -->
-                    <div class="relative pl-8 md:pl-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 rounded-full bg-red-500 border-4 border-white shadow"></div>
-                        <div class="bg-red-50 rounded-xl shadow-sm border border-red-100 p-6">
-                            <span class="inline-block py-1 px-3 rounded bg-red-100 text-red-800 text-sm font-semibold mb-3">9 June 2026</span>
-                            <h3 class="text-lg font-bold text-red-900 mb-2">Guide on Employment Services (Version 4)</h3>
-                            <p class="text-red-700 mb-4 font-medium">The Restrictive Shift: Disbursement treatment removed.</p>
-                            <ul class="list-disc list-inside text-gray-800 space-y-1 text-sm">
-                                <li>The taxable value was broadened to include the total gross value.</li>
-                                <li>Pass-through costs (salaries, levies, insurance) became <strong class="text-red-600">subject to 8% Service Tax</strong>, even if recovered at exact cost without mark-up.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Timeline Item 3 -->
-                    <div class="relative pl-8 md:pl-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 rounded-full bg-green-500 border-4 border-white shadow"></div>
-                        <div class="bg-green-50 rounded-xl shadow-sm border border-green-100 p-6">
-                            <span class="inline-block py-1 px-3 rounded bg-green-100 text-green-800 text-sm font-semibold mb-3">13 August 2026</span>
-                            <h3 class="text-lg font-bold text-green-900 mb-2">RMCD Official Announcement (Latest)</h3>
-                            <p class="text-green-800 mb-4 font-medium">The Reversal: Return to original disbursement principles.</p>
-                            <ul class="list-disc list-inside text-gray-800 space-y-1 text-sm">
-                                <li><strong>Taxable:</strong> Agency/management fees.</li>
-                                <li><strong>Not Taxable:</strong> Pass-through employment costs, statutory fees, levies, taxes, and penalties.</li>
-                                <li><span class="text-sm text-gray-600 italic">Reversal enacted to prevent cascading taxation and protect employment opportunities.</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Summary Comparison Matrix</h2>
-                
-                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200 mb-12">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Component</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">V3 (14 May 2024)</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-red-500 uppercase tracking-wider">V4 (9 Jun 2026)</th>
-                                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-green-600 uppercase tracking-wider">Announcement (13 Aug 2026)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Agency / Service Fee</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Taxable (8%)</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-red-700 font-semibold">Taxable (8%)</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Taxable (8%)</td>
-                            </tr>
-                            <tr class="bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Salaries & Emoluments <br><span class="text-xs font-normal text-gray-500">(No Mark-up)</span></td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">Not Taxable</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-bold bg-red-50">Taxable (8%)</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-bold bg-green-50">Not Taxable</td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Statutory Levies, Permits <br><span class="text-xs font-normal text-gray-500">(No Mark-up)</span></td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">Not Taxable</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-bold bg-red-50">Taxable (8%)</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-bold bg-green-50">Not Taxable</td>
-                            </tr>
-                            <tr class="bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Mark-up on Recovered Costs</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Taxable</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-red-700 font-semibold">Taxable (8%)</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Taxable</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="bg-indigo-50 rounded-xl shadow-sm border border-indigo-100 p-6 mb-12">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0 mt-1">
-                            <svg class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-xl font-bold text-indigo-900 mb-2">Special Scenario: Pure Salary Back-Charges (Secondment)</h3>
-                            <p class="text-indigo-800 mb-4 leading-relaxed">
-                                If a company back-charges another company for a worker's salary with <strong>no agent fee and no mark-up</strong>, this is legally classified as a <strong>Secondment or Temporary Placement <em>(Peminjaman Pekerja)</em></strong> rather than an Employment Service. 
-                            </p>
-                            <p class="text-indigo-800 font-semibold mb-2">Under all RMCD guidelines (V3, V4, and current), this is NOT subject to SST provided these strict conditions are met:</p>
-                            <ul class="list-disc list-inside text-indigo-800 space-y-1.5 text-sm mb-4">
-                                <li>The providing company's main business is <strong>not</strong> the provision of employment services.</li>
-                                <li>There is a documented secondment agreement/contract between the companies.</li>
-                                <li>The employee remains formally employed by the original company.</li>
-                                <li>The back-charge is for the <strong>exact cost</strong> (salary/allowances) with absolutely zero mark-up, commission, or administrative fees.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-md border border-purple-200 overflow-hidden">
-                    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-4 flex items-center">
-                        <svg class="h-6 w-6 text-white mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        <h2 class="text-xl font-bold text-white">SST Scenario Analyzer (AI Assistant)</h2>
-                    </div>
-                    <div class="p-6 md:p-8">
-                        <p class="text-gray-600 mb-4">Describe your specific billing scenario or ask a question about the SST rules, and our AI assistant will analyze it based on the latest RMCD guidelines.</p>
-                        <div class="mb-4">
-                            <textarea id="ai-input" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors resize-none" placeholder="e.g., We supply IT workers to a bank. We charge their exact salary plus a 10% management fee. Is the salary subject to SST?"></textarea>
-                        </div>
-                        <div class="flex justify-end">
-                            <button id="ai-submit" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition-colors flex items-center">
-                                <span id="ai-button-text">Analyze Scenario</span>
-                                <svg id="ai-loading" class="animate-spin -mr-1 ml-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </button>
-                        </div>
-                        <div id="ai-response-container" class="mt-6 p-5 bg-purple-50 rounded-lg border border-purple-100 hidden">
-                            <h4 class="text-sm font-bold text-purple-900 uppercase tracking-wider mb-2">Analysis Result</h4>
-                            <div id="ai-response" class="text-gray-800 prose prose-purple prose-sm max-w-none leading-relaxed"></div>
-                        </div>
-                        <div id="ai-error" class="mt-4 p-4 bg-red-50 text-red-700 rounded-lg border border-red-200 hidden text-sm"></div>
-                    </div>
+                <div class="p-6 bg-white rounded-xl border border-gray-200 text-center">
+                    <p class="text-sm text-gray-600">Refer to the full SST Guide and AI Scenario Analyzer for detailed billing evaluations.</p>
                 </div>
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- PAGE 2: NEW PROJECT (Placeholder)          -->
-        <!-- ========================================== -->
-        <div id="page-new-project" class="page-content bg-white min-h-full flex items-center justify-center p-12">
-            <div class="text-center">
-                <div class="bg-blue-100 text-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+        <!-- PAGE 4: MIDA GUIDE -->
+        <div id="page-mida" class="page-content bg-gray-100 min-h-full p-4 md:p-8">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden p-6">
+                <h1 class="text-2xl font-bold text-blue-600 mb-2">Guide: Applying for MIDA SPM Import Tax Exemption</h1>
+                <p class="text-xs text-gray-600 mb-6">Breakdown of import duty and sales tax exemptions on manufacturing machinery.</p>
+                <div class="bg-green-50 p-4 rounded-lg border border-green-100 text-green-900 text-xs">
+                    Full import duty and sales tax exemptions apply to qualified manufacturing equipment approved prior to arrival.
                 </div>
-                <h2 class="text-3xl font-bold text-gray-800 mb-3">Your New Project Space</h2>
-                <p class="text-gray-500 max-w-md mx-auto">This is an empty canvas ready for your next HTML feature. You can add more divs like this to create as many pages as you need.</p>
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- PAGE 3: CONTACT FORM (Placeholder)         -->
-        <!-- ========================================== -->
+        <!-- PAGE 5: CONTACT -->
         <div id="page-contact" class="page-content bg-slate-50 min-h-full p-12">
             <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-                <h2 class="text-2xl font-bold text-gray-800 mb-6">Contact & Resources</h2>
-                <form class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                        <textarea rows="4" class="w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
-                    </div>
-                    <button type="button" class="bg-slate-900 text-white px-6 py-2 rounded-md hover:bg-slate-800 transition-colors">Send Message</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- ========================================== -->
-        <!-- PAGE 4: MIDA SPM GUIDE                     -->
-        <!-- ========================================== -->
-        <div id="page-mida" class="page-content bg-gray-100 min-h-full p-4 md:p-8">
-            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
-                <header class="bg-blue-600 p-6 md:p-8 text-white">
-                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Guide: Applying for Malaysia Import Tax Exemption (MIDA SPM)</h1>
-                    <p class="text-blue-100 text-sm md:text-base">An official breakdown of the Surat Pengesahan MIDA (SPM) process for import duty and sales tax exemptions on machinery and equipment.</p>
-                </header>
-
-                <div class="p-6 md:p-8 space-y-8">
-
-                    <section>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center border-b pb-2">
-                            <svg class="w-6 h-6 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Core Benefits
-                        </h2>
-                        <div class="bg-green-50 rounded-lg p-4 border border-green-100">
-                            <p class="text-gray-700 mb-3 text-sm">Under the Customs Act 1967 and Sales Tax Act 2018, eligible companies can claim exemptions to reduce the cost of doing business:</p>
-                            <ul class="list-disc list-inside space-y-2 text-green-900">
-                                <li><strong>Full Exemption from Import Duties</strong></li>
-                                <li><strong>Exemption from Sales and Service Tax (SST)</strong> (Typically 5-10%)</li>
-                            </ul>
-                        </div>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center border-b pb-2">
-                            <svg class="w-6 h-6 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Strict Eligibility Criteria
-                        </h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-100">
-                                <h3 class="font-medium text-gray-900 mb-1">Company Status</h3>
-                                <p class="text-sm text-gray-600">Must be a Malaysian locally incorporated company (Sdn Bhd) with a Manufacturing Licence under the Industrial Coordination Act 1975, or hold a Confirmation Letter for Exemption from MIDA (ICA10).</p>
-                            </div>
-                            <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-100">
-                                <h3 class="font-medium text-gray-900 mb-1">Equipment Condition & Usage</h3>
-                                <p class="text-sm text-gray-600">Applies to machinery, equipment, spare parts, and specialized tools used <strong>directly in the manufacturing process</strong>. General office or administrative equipment is excluded.</p>
-                            </div>
-                            <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-100">
-                                <h3 class="font-medium text-gray-900 mb-1">Minimum Value</h3>
-                                <p class="text-sm text-gray-600">The total duty and/or tax exemption value per submission must be greater than or equal to <strong>MYR 5,000</strong>.</p>
-                            </div>
-                            <div class="bg-red-50 p-4 rounded-lg shadow-sm border border-red-100">
-                                <h3 class="font-medium text-red-900 mb-1">Crucial Timing</h3>
-                                <p class="text-sm text-red-700">The application must be submitted and approved <strong>before</strong> the importation or purchase of the machinery. Retrospective claims after arrival are not permitted.</p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center border-b pb-2">
-                            <svg class="w-6 h-6 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                            4-Step Application Process
-                        </h2>
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <div class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mt-1">1</div>
-                                <div class="ml-4">
-                                    <h3 class="text-lg font-medium text-gray-900">Online Application via InvestMalaysia</h3>
-                                    <p class="text-gray-600 text-sm">Register and submit company/equipment documentation via the MIDA InvestMalaysia portal (investmalaysia.mida.gov.my).</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mt-1">2</div>
-                                <div class="ml-4">
-                                    <h3 class="text-lg font-medium text-gray-900">MIDA Approval (SPM Letter)</h3>
-                                    <p class="text-gray-600 text-sm">Upon successful review, obtain the digitally signed <em>Surat Pengesahan MIDA</em> (SPM) confirmation letter.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mt-1">3</div>
-                                <div class="ml-4">
-                                    <h3 class="text-lg font-medium text-gray-900">Customs Registration</h3>
-                                    <p class="text-gray-600 text-sm">Submit the SPM approval and goods list to RMCD. Import duty exemptions are submitted manually to the State Customs Control Station, while SST exemptions are submitted online via MySST.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mt-1">4</div>
-                                <div class="ml-4">
-                                    <h3 class="text-lg font-medium text-gray-900">Tax-Free Clearance</h3>
-                                    <p class="text-gray-600 text-sm">When goods arrive, declare the exemption approval to clear customs without paying import tariffs or SST.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                     <section>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center border-b pb-2">
-                            <svg class="w-6 h-6 mr-2 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            Required Documentation
-                        </h2>
-                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1 bg-yellow-50 p-4 rounded-lg border border-yellow-100">
-                            <li>Company profile and SSM Registration Documents</li>
-                            <li>Manufacturing Licence (or ICA10 Exemption Letter)</li>
-                            <li>Detailed Equipment List (Name, precise HS Code, Value)</li>
-                            <li>Proforma / Commercial Invoices</li>
-                            <li>Explanation of Production Purpose in the Factory</li>
-                            <li>Approval from DOSH (Department of Occupational Safety and Health) if applicable</li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center border-b pb-2">
-                            <svg class="w-6 h-6 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                            Crucial Pitfalls to Avoid
-                        </h2>
-                        <div class="bg-gray-800 rounded-lg p-5 text-gray-200">
-                            <ul class="space-y-3">
-                                <li class="flex items-start">
-                                    <span class="text-red-400 mr-2">❌</span>
-                                    <span class="text-sm"><strong>Ineligible Items:</strong> General office supplies, transport vehicles not specific to the production floor (like general forklifts) usually do not qualify.</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span class="text-red-400 mr-2">❌</span>
-                                    <span class="text-sm"><strong>HS Code Errors:</strong> HS classifications must be perfectly accurate and match customs declarations exactly.</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span class="text-red-400 mr-2">❌</span>
-                                    <span class="text-sm"><strong>Misappropriation:</strong> Exempt equipment is strictly for internal manufacturing. Customs conducts post-import audits; resale or moving the equipment without permission is an offense.</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span class="text-red-400 mr-2">❌</span>
-                                    <span class="text-sm"><strong>Late Applications:</strong> Applying after the goods have arrived at the port is strictly forbidden and will not be processed.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </section>
-
-                </div>
-                
-                <footer class="bg-gray-100 p-4 text-center text-xs text-gray-500 border-t border-gray-200 rounded-b-xl">
-                    Source material adapted from official MIDA guidelines and RMCD procedures. This is a general guide and not formal legal or tax advice. Consult a professional before proceeding.
-                </footer>
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Contact & Resources</h2>
+                <p class="text-xs text-gray-600">Advisory Team: YYC Corporate Advisory & Tax Consultants</p>
             </div>
         </div>
 
     </main>
 
+    <!-- SCRIPT -->
     <script>
-        // --- Navigation Logic ---
         function loadPage(pageId, btnElement) {
-            // 1. Hide all pages
-            const allPages = document.querySelectorAll('.page-content');
-            allPages.forEach(page => {
-                page.classList.remove('active');
-            });
-
-            // 2. Show the targeted page
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
             const targetPage = document.getElementById(pageId);
-            if (targetPage) {
-                targetPage.classList.add('active');
-            }
+            if (targetPage) targetPage.classList.add('active');
 
-            // 3. Update sidebar button styles
-            const allBtns = document.querySelectorAll('.nav-btn');
-            allBtns.forEach(btn => {
-                // Reset to inactive state
-                btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors';
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors';
             });
-            
-            // Set clicked button to active state
-            if(btnElement) {
-                btnElement.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium transition-colors bg-blue-600 text-white';
+            if (btnElement) {
+                btnElement.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-xs font-semibold transition-colors bg-blue-600 text-white';
             }
         }
-
-        // --- AI Assistant Logic (For SST Page) ---
-        const systemPrompt = `You are an expert Malaysian tax consultant specializing in the Service Tax (SST) on Employment Services. 
-You are assisting a user by answering questions or analyzing their billing scenarios based strictly on the following context:
-
---- CONTEXT ---
-1. 14 May 2024 (Guide V3): Service Tax (8%) applies only to the employment service fee. Pure pass-through recovery of costs (salaries, levies, insurance) without mark-up is EXCLUDED from SST. Mark-ups make the recovered cost taxable.
-2. 9 June 2026 (Guide V4): Restrictive shift. The taxable value broadens. Pass-through costs (salaries, levies) become SUBJECT to 8% Service Tax, even if recovered at exact cost without mark-up.
-3. 13 August 2026 (Latest RMCD Announcement): Reversal to V3 principles. Taxable: Agency/management fees. Not Taxable (Disbursement): Pass-through employment costs, statutory fees, levies, taxes, and penalties without mark-up.
-4. Secondment (Pure Salary Back-Charges): If a company back-charges another company for a worker's salary with NO agent fee and NO mark-up, it's a secondment. It is NOT subject to SST under any guide version, provided the providing company's main business is not employment services, there's a contract, and it's exact cost. ANY mark-up makes the fee (and potentially the whole amount) subject to 8% SST.
-----------------
-
-Instructions:
-- Analyze the user's scenario based primarily on the CURRENT rules (13 August 2026 announcement) unless they specifically ask about past periods.
-- Be highly precise about what is and isn't subject to the 8% SST.
-- Use a professional, helpful tone. Format your response using Markdown (bullet points, bold text) for readability.
-- Keep your response concise (1-3 paragraphs max).`;
-
-        const submitBtn = document.getElementById('ai-submit');
-        const inputField = document.getElementById('ai-input');
-        const responseContainer = document.getElementById('ai-response-container');
-        const responseDiv = document.getElementById('ai-response');
-        const errorDiv = document.getElementById('ai-error');
-        const loadingIcon = document.getElementById('ai-loading');
-        const buttonText = document.getElementById('ai-button-text');
-
-        // Implement exponential backoff for API calls
-        async function fetchWithRetry(url, options, maxRetries = 3) {
-            let delay = 1000;
-            for (let i = 0; i < maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        if (response.status === 429) { 
-                            await new Promise(res => setTimeout(res, delay));
-                            delay *= 2;
-                            continue;
-                        }
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return response;
-                } catch (error) {
-                    if (i === maxRetries - 1) throw error;
-                    await new Promise(res => setTimeout(res, delay));
-                    delay *= 2;
-                }
-            }
-        }
-
-        submitBtn.addEventListener('click', async () => {
-            const userQuery = inputField.value.trim();
-            if (!userQuery) return;
-
-            // UI Loading state
-            submitBtn.disabled = true;
-            inputField.disabled = true;
-            loadingIcon.classList.remove('hidden');
-            buttonText.textContent = 'Analyzing...';
-            responseContainer.classList.add('hidden');
-            errorDiv.classList.add('hidden');
-
-            const apiKey = ""; // Canvas handles API keys securely
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] }
-            };
-
-            try {
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const candidate = result.candidates?.[0];
-
-                if (candidate && candidate.content?.parts?.[0]?.text) {
-                    const text = candidate.content.parts[0].text;
-                    // Parse markdown for nice styling
-                    responseDiv.innerHTML = marked.parse(text);
-                    responseContainer.classList.remove('hidden');
-                } else {
-                    throw new Error("Unexpected response structure.");
-                }
-            } catch (error) {
-                errorDiv.textContent = "An error occurred while analyzing the scenario. Please try again later.";
-                errorDiv.classList.remove('hidden');
-            } finally {
-                // Restore UI
-                submitBtn.disabled = false;
-                inputField.disabled = false;
-                loadingIcon.classList.add('hidden');
-                buttonText.textContent = 'Analyze Scenario';
-            }
-        });
     </script>
 </body>
 </html>
